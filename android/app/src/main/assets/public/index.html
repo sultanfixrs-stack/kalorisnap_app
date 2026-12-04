@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>KaloriSnap AI - Penghitung Kalori & Diet</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app-container">
+    <!-- HEADER & STATUS MONETISASI -->
+    <header class="app-header">
+      <div>
+        <h1>KaloriSnap <span>AI</span></h1>
+        <p class="subtitle">Foto Makanan, Ketahui Kalorinya</p>
+      </div>
+      <div class="badge-group">
+        <span id="quota-badge" class="badge">Sisa Scan: 3/3</span>
+        <button id="btn-pro" class="btn-pro" onclick="upgradeToPro()">PRO</button>
+      </div>
+    </header>
+
+    <!-- KARTU TARGET DIET HARIAN -->
+    <section class="card summary-card">
+      <div class="summary-top">
+        <div>
+          <span class="label">Target Harian (<select id="diet-goal" onchange="updateDietGoal()">
+            <option value="1800">Defisit Kalori (1.800 kkal)</option>
+            <option value="2200">Jaga Berat Badan (2.200 kkal)</option>
+            <option value="2600">Tinggi Protein / Otot (2.600 kkal)</option>
+          </select>)</span>
+          <h2 id="calories-display">0 <small>/ 1.800 kkal</small></h2>
+        </div>
+        <div class="progress-ring" id="progress-percent">0%</div>
+      </div>
+      <div class="progress-bar-bg">
+        <div id="progress-bar-fill" class="progress-bar-fill"></div>
+      </div>
+      <div class="macro-grid">
+        <div class="macro-item"><span>Protein</span><strong id="total-protein">0g</strong></div>
+        <div class="macro-item"><span>Karbohidrat</span><strong id="total-carbs">0g</strong></div>
+        <div class="macro-item"><span>Lemak</span><strong id="total-fat">0g</strong></div>
+      </div>
+    </section>
+
+    <!-- INPUT KAMERA / UPLOAD FOTO MAKANAN -->
+    <section class="card scan-card">
+      <input type="file" id="food-input" accept="image/*" capture="environment" hidden onchange="handleImageUpload(event)" />
+      <div id="preview-box" class="preview-box" onclick="triggerCamera()">
+        <img id="food-preview" src="" alt="Preview Makanan" hidden />
+        <div id="upload-placeholder">
+          <div class="camera-icon">📸</div>
+          <p><strong>Tap untuk Foto Makanan</strong></p>
+          <span>atau pilih foto dari galeri HP Anda</span>
+        </div>
+      </div>
+      <button id="btn-analyze" class="btn-primary" onclick="analyzeFood()" disabled>
+        Hitung Kalori & Info Diet
+      </button>
+    </section>
+
+    <!-- HASIL ANALISIS AI & PENYESUAIAN PORSI -->
+    <section id="result-section" class="card result-card" hidden>
+      <div class="result-header">
+        <h3 id="food-name">Nama Makanan</h3>
+        <span id="health-score" class="score-badge">Skor Diet: 85/100</span>
+      </div>
+
+      <!-- Pengatur Porsi agar Akurat -->
+      <div class="portion-control">
+        <label>Sesuaikan Porsi:</label>
+        <div class="portion-buttons">
+          <button onclick="setPortion(0.5)">0.5x</button>
+          <button class="active" onclick="setPortion(1)">1x (Normal)</button>
+          <button onclick="setPortion(1.5)">1.5x</button>
+          <button onclick="setPortion(2)">2x</button>
+        </div>
+      </div>
+
+      <div class="nutrition-box">
+        <div class="cal-big"><span id="res-calories">0</span> kkal</div>
+        <div class="macro-detail">
+          Protein: <b id="res-protein">0g</b> • Karbo: <b id="res-carbs">0g</b> • Lemak: <b id="res-fat">0g</b>
+        </div>
+      </div>
+
+      <div class="diet-advice">
+        <strong>💡 Saran Diet AI:</strong>
+        <p id="res-advice">-</p>
+      </div>
+
+      <button class="btn-success" onclick="saveToDailyLog()">+ Catat ke Jurnal Hari Ini</button>
+    </section>
+
+    <!-- RIWAYAT MAKAN HARI INI -->
+    <section class="card log-card">
+      <h3>Jurnal Makan Hari Ini</h3>
+      <ul id="food-log-list" class="log-list">
+        <li class="empty-log">Belum ada makanan yang dicatat hari ini.</li>
+      </ul>
+    </section>
+
+    <!-- SLOT SIMULASI IKLAN ADMOB BANNER -->
+    <footer id="admob-banner" class="admob-banner">
+      <span>[Slot Iklan Google AdMob Banner 320x50 — Hilang otomatis jika PRO]</span>
+    </footer>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
